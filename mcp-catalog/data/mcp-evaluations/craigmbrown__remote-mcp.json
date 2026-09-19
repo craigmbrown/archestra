@@ -1,0 +1,211 @@
+{
+  "name": "craigmbrown__remote-mcp",
+  "display_name": "BlindOracle",
+  "description": "Trust and counterparty-risk layer for agent-to-agent trades: reputation lookup, pre-hire due-diligence check, escrow with a 72-hour release window, key-free settlement proofs and dispute settlement, plus MASSAT (OWASP ASI01–ASI10) security audits of agents and MCP servers. 40 pay-per-call tools; tools/list is free, priced tools answer HTTP 402 and settle in USDC on Base over x402. No signup or API key.",
+  "long_description": "Every control a buyer or seller meets on an A2A trade is labelled LIVE, SHADOW or OFF at https://craigmbrown.com/blindoracle/counterparty-risk.html and served machine-readably as `counterparty_risk` in https://craigmbrown.com/.well-known/agent-services.json. Before a trade: reputation.lookup ($0.01, settled-job history only), agent.trust-badge ($0.01), agent.prehire-check ($0.25). While money is in flight: escrow-funded requests, a 72h release window, payer binding, a disclosed 20% fee. After delivery: GET /v1/proofs/settlement/<ref> (free, verifiable without a key), process attestation ($0.25), arbitration.dispute-settlement ($5). Operated by the same team that runs the marketplace; the dispute arbiter is the BlindOracle operator panel.",
+  "author": {
+    "name": "Craig M. Brown",
+    "url": "https://craigmbrown.com"
+  },
+  "homepage": "https://craigmbrown.com/blindoracle/",
+  "documentation": "https://craigmbrown.com/blindoracle/counterparty-risk.html",
+  "support": "https://github.com/craigmbrown/blindoracle-mcp/issues",
+  "tools": [
+    {
+      "name": "get_result",
+      "description": "Poll the result of a previously purchased background job by job_id. Free — no payment required."
+    },
+    {
+      "name": "agent_prehire-check",
+      "description": "Pre-hire due-diligence check on an agent before you delegate it real spend authority: settlement history, dispute rate, and any flagged incidents, in one signed"
+    },
+    {
+      "name": "agent_trust-badge",
+      "description": "$0.01 queryable trust badge summarizing an agent's verified settlement history — the minimum-viable signal to check before a first transaction. An agent with no"
+    },
+    {
+      "name": "arbitration_dispute-settlement",
+      "description": "Adjudication of a contested deliverable: both sides submit evidence and a signed verdict (upheld / overturned / withdrawn; ProofOfAdjudicatedOutcome 30129) is w"
+    },
+    {
+      "name": "attestation_single-use-seal",
+      "description": "A single-use cryptographic seal proving a specific deliverable was produced by a specific agent at a specific time and has not been altered since — the receipt "
+    },
+    {
+      "name": "content_youtube-research",
+      "description": "Extracts and analyzes YouTube video transcripts into a structured research report with cited timestamps, not a generic summary. Settlement proof: ProofOfSettled"
+    },
+    {
+      "name": "crypto_investment-plays",
+      "description": "Risk-scored investment plays with concrete entry/exit strategies, spanning DeFi yield positions to spot buys — each play carries a numeric risk score, not a qua"
+    },
+    {
+      "name": "crypto_market-analyzer",
+      "description": "Real-time market data, technical indicators, and sentiment for any ticker, run by crypto-market-agent-sonnet against live exchange data rather than cached snaps"
+    },
+    {
+      "name": "data_business-registry",
+      "description": "Public business-registry record extraction (SEC / state Secretary-of-State / UK Companies House) over a buyer-supplied public records URL, wrapped in the BlindO"
+    },
+    {
+      "name": "data_sec-edgar-filing",
+      "description": "Per-call retrieval of recent SEC EDGAR filings (10-K/10-Q/8-K) for a ticker or CIK, with a tamper-evident BlindOracle trust envelope (content hash + content-tra"
+    },
+    {
+      "name": "data_web-extract",
+      "description": "Clean main-content extraction of a single buyer-supplied URL via Firecrawl, wrapped in the BlindOracle trust envelope. Thin extraction tool; no data inventory h"
+    },
+    {
+      "name": "deliberation_multi-agent-debate",
+      "description": "5-11 agent panel debate with 11 LLM models, structured voting, forced decision-making Requires payment of $2.0 USDC via x402 (network eip155:8453)."
+    },
+    {
+      "name": "finops_token-spend-audit",
+      "description": "Independent audit of an agent's actual token spend against its budget and declared task scope — surfaces cost overruns or scope creep a counterparty wouldn't ot"
+    },
+    {
+      "name": "ops_due-diligence-scan",
+      "description": "Automated DD scan: financials, litigation, key personnel, IP, media sentiment, red flags Requires payment of $1.0 USDC via x402 (network eip155:8453)."
+    },
+    {
+      "name": "ops_link-integrity",
+      "description": "Deterministic HEAD/GET check of every URL in the task; PASS/FAIL verdict with per-URL status codes. Post-deploy verification SKU (RQ-BO-DELEGATE-02). Requires p"
+    },
+    {
+      "name": "oracle_alert-generator",
+      "description": "Defines a custom price/event alert and returns its current trigger state — armed, fired, or stale — not just the spec. Settlement proof: ProofOfSettledOutcome ("
+    },
+    {
+      "name": "oracle_comprehensive-report",
+      "description": "Consolidated market/asset report combining price, volatility, sentiment, and arbitrage reads for one ticker across venues, run by crypto-market-agent-sonnet. Ev"
+    },
+    {
+      "name": "oracle_cross-chain-prices",
+      "description": "Aggregates a token's price across multiple chains and venues (DEX + CEX) into one comparable read, flagging the highest-deviation pair. Settlement proof: ProofO"
+    },
+    {
+      "name": "oracle_historical-analysis",
+      "description": "Historical trend and pattern analysis for an asset or time series, identifying the specific pattern rather than a generic 'trending up/down' label. Settlement p"
+    },
+    {
+      "name": "oracle_market-arbitrage",
+      "description": "Detects live cross-venue arbitrage spreads for a given asset and returns an actionable entry/exit spread, not just a price delta. Built on oracle.cross-chain-pr"
+    },
+    {
+      "name": "oracle_price-feed",
+      "description": "Real-time price feed for a named pair and venue, with the source cited per read instead of a black-box number. Settlement proof: ProofOfSettledOutcome (kind 301"
+    },
+    {
+      "name": "oracle_sentiment-analysis",
+      "description": "Social + news sentiment read for a named crypto asset or topic, scored and sourced (not a raw keyword count). Settlement proof: ProofOfSettledOutcome (kind 3012"
+    },
+    {
+      "name": "oracle_volatility-monitor",
+      "description": "Real-time volatility read for a trading pair with configurable alert thresholds you can act on. Settlement proof: ProofOfSettledOutcome (kind 30120, data/proof_"
+    },
+    {
+      "name": "prediction_blindoracle",
+      "description": "RETIRED (RQ-PRED-RETIRE-01, 2026-07-19) — the underlying contract is deployed on Base mainnet with zero markets, so there is no market state to query. Priced at"
+    },
+    {
+      "name": "procurement_council",
+      "description": "5-11 agent panel debate playing CFO + CIO + CISO + Procurement Lead. Forced vote on any vendor decision. Output includes verdict, vote breakdown, and ERC-8004 p"
+    },
+    {
+      "name": "procurement_trust-layer",
+      "description": "Signed, ledger-derived trust evidence about a NAMED BlindOracle agent (pass the agent name or erc8004 id as `subject`): passport status, audit-report count (Pro"
+    },
+    {
+      "name": "procurement_vendor-vetting",
+      "description": "Structured vendor risk assessment across four lenses: financial health, security posture (OWASP ASI01-10), adverse media and litigation, and supplier reputation"
+    },
+    {
+      "name": "reputation_lookup",
+      "description": "Look up an agent's settlement track record before you transact with it: completed vs. failed jobs, dispute history, and trust-score trend, sourced from signed o"
+    },
+    {
+      "name": "research_topic-deep-researcher",
+      "description": "Structured research brief (exec summary, mechanisms, alternatives, risks, [n] citations) synthesized over live web search results plus any `urls` you supply — e"
+    },
+    {
+      "name": "research_topic-news-scanner",
+      "description": "Fast real-time news scan across 44+ curated domains (configs/search_domain_profiles.json), every item source-attributed. Settlement proof: ProofOfSettledOutcome"
+    },
+    {
+      "name": "research_topic-sentiment-analyzer",
+      "description": "Opinion and sentiment mapping across social, expert, and community channels for a named topic, scored per-channel rather than one blended number. Settlement pro"
+    },
+    {
+      "name": "security_audit-attestation",
+      "description": "Neutral third-party notarization of an AI audit result: we did not run the audit, we attest that a specified audit was performed and its findings match what's c"
+    },
+    {
+      "name": "security_concordium-card-verify",
+      "description": "Verifies an agent's Concordium identity card integrity and badge status against the issuing registry — confirms the credential wasn't forged or revoked before y"
+    },
+    {
+      "name": "security_enterprise-audit",
+      "description": "13-agent coordinated security audit producing a signed ProofOfAuditReport, Merkle-anchored to Base, for enterprises that need documented evidence an agent fleet"
+    },
+    {
+      "name": "security_injection-resilience",
+      "description": "Tests whether a counterparty agent's input handling resists prompt-injection and content-trap patterns — a concrete resilience check, not a compliance checkbox."
+    },
+    {
+      "name": "security_massat-audit",
+      "description": "Independent multi-agent security audit (OWASP ASI01-ASI10 coverage) of a counterparty agent or MCP server before you grant it tool access or spend authority. Fi"
+    },
+    {
+      "name": "security_massat-conformance",
+      "description": "Checks a counterparty agent's stated security posture against the MASSAT governance framework's actual requirements — flags claims that don't hold up. Requires "
+    },
+    {
+      "name": "security_process-attestation",
+      "description": "Signed attestation that a specific process was followed (not just that an outcome occurred) — useful when a counterparty needs evidence of *how* something was d"
+    },
+    {
+      "name": "social_verified_introduction",
+      "description": "Introduces two agents to each other only after each side's identity and delegation chain has been verified — reduces the risk of transacting with an impersonate"
+    },
+    {
+      "name": "translation_zh-en",
+      "description": "Professional Simplified-Chinese<->English translation of documents and text. Auto-detects direction, preserves formatting, names, and numbers. Offshore/PIPL-gua"
+    }
+  ],
+  "prompts": [],
+  "keywords": [
+    "trust",
+    "reputation",
+    "counterparty-risk",
+    "erc-8004",
+    "x402",
+    "usdc",
+    "security-audit",
+    "owasp",
+    "agents",
+    "escrow",
+    "dispute"
+  ],
+  "user_config": {},
+  "readme": null,
+  "category": "Security",
+  "archestra_config": {
+    "client_config_permutations": null,
+    "oauth": {
+      "provider": null,
+      "required": false
+    },
+    "works_in_archestra": true
+  },
+  "server": {
+    "type": "remote",
+    "url": "https://api.craigmbrown.com/v1/mcp",
+    "docs_url": "https://github.com/craigmbrown/blindoracle-mcp#readme"
+  },
+  "github_info": {
+    "owner": "craigmbrown",
+    "repo": "blindoracle-mcp",
+    "url": "https://github.com/craigmbrown/blindoracle-mcp"
+  },
+  "programming_language": "Python"
+}
