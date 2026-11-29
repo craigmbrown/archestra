@@ -39,9 +39,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-secrets:
+    name: Check required secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    outputs:
+      secrets-available: ${{ steps.check.outputs.available }}
+    steps:
+      - name: Check if release secrets are configured
+        id: check
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$APP_ID" || -z "$APP_PRIVATE_KEY" ]]; then
+            echo "::notice::Release Finalize requires APP_ID and APP_PRIVATE_KEY secrets. Skipping until configured."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+
   finalize:
     name: Check
-    if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/') }}
+    needs: check-secrets
+    if: ${{ needs.check-secrets.outputs.secrets-available == 'true' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/')) }}
     permissions:
       contents: write # List draft releases (push access only).
       actions: write # Read the release run; the sweep dispatches this workflow on each request's branch.
